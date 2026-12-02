@@ -33,13 +33,13 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     Geovisor de puntos de muestreo
    </h1>
    <p>
-    Consulta espacial de registros fisicoquímicos
+    Consulta espacial de registros fisicoquímicos y sitios prioritarios
    </p>
   </header>
   <main class="layout">
    <aside>
     <h2>
-     EXPLORAR DATOS
+     CAPA 1 · REGISTROS FISICOQUÍMICOS
     </h2>
     <div class="stat">
      <div>
@@ -61,7 +61,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     </div>
     <label class="toggle">
      <input checked="" id="visible" type="checkbox"/>
-     Puntos de muestreo
+     Puntos de muestreo (P1)
     </label>
     <p>
      Selecciona un punto para consultar sus atributos por temporada.
@@ -123,12 +123,29 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     </p>
     <hr/>
     <h2>
-     LEYENDA TEMÁTICA
+     LEYENDA · CAPA 1
     </h2>
     <div aria-live="polite" id="themelegend">
     </div>
     <p class="status" id="method">
     </p>
+    <hr/>
+    <h2>CAPA 2 · SITIOS Y PRIORIDAD</h2>
+    <div class="stat"><div><strong id="sites2">—</strong><span>Sitios P2</span></div></div>
+    <label class="toggle"><input checked id="visible2" type="checkbox"/> Sitios y prioridad (P2)</label>
+    <p>Selecciona un rombo para consultar los atributos de la segunda tabla.</p>
+    <label for="variable2">Variable a representar (P2)</label>
+    <select id="variable2">
+      <option value="Prioridad">Prioridad</option>
+      <option value="Riesgo_Salud">Riesgo de salud registrado</option>
+      <option value="Zona">Zona</option>
+      <option value="sites">Ubicación de sitios</option>
+    </select>
+    <label for="zone2">Filtrar por zona (P2)</label>
+    <select id="zone2"><option value="all">Todas las zonas</option></select>
+    <h2 class="subheading">LEYENDA · CAPA 2</h2>
+    <div aria-live="polite" id="themelegend2"></div>
+    <p class="status">Categorías originales de la tabla P2; no constituyen una evaluación independiente del riesgo sanitario.</p>
     <hr/>
     <label for="base">
      Mapa base
@@ -152,10 +169,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     </p>
     <hr/>
     <h2>
-     INFORMACIÓN DE LA CAPA
+     INFORMACIÓN DE LAS CAPAS
     </h2>
     <p>
-     Fuente: CapaPuntos_TablaP1, proporcionada para este trabajo. SRC original: WGS 84 / UTM 13N (EPSG:32613). Visualización: WGS 84 (EPSG:4326). Los niveles se muestran tal como aparecen en la tabla original, sin inferir categorías de riesgo.
+     Fuentes: CapaPuntos_TablaP1 y CapaPuntos_TablaP2, proporcionadas para este trabajo. SRC original: WGS 84 / UTM 13N (EPSG:32613). Visualización: WGS 84 (EPSG:4326). Los niveles P1 y las categorías de prioridad y riesgo P2 se reproducen de las tablas originales; no se verifica su sustento normativo.
     </p>
    </aside>
    <section aria-label="Mapa interactivo" id="mapwrap">

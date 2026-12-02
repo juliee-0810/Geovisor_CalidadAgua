@@ -5,8 +5,8 @@
 
 body {
   margin:0;
-  font-family:'Times New Roman', Times, serif;
-  color:#2e6fa8;
+  font-family:Arial,sans-serif;
+  color:#243646;
   background:#f1f5f6;
   height:100vh;
   height:100dvh;
@@ -15,11 +15,11 @@ body {
 }
 
 header {
-  background:#426f9c;
+  background:#2c3e50;
   color:white;
   padding:14px 20px;
   text-align:center;
-  border-bottom:3px solid #ffffff;
+  border-bottom:3px solid #172733;
 }
 
 header h1 {
@@ -268,3 +268,11 @@ input[type=checkbox] {
   margin-bottom:0;
 }
 
+
+/* Capa P2: rombos, distintos de los círculos P1. */
+.diamond { display:inline-block; width:13px; height:13px; border:2px solid #fff; box-shadow:0 0 0 1px #263746; transform:rotate(45deg); flex-shrink:0; }
+.p2-marker { display:flex; align-items:center; justify-content:center; background:transparent; border:0; }
+.p2-marker .diamond { width:15px; height:15px; }
+#themelegend2 .legend { margin:9px 0; font-size:13px; }
+.subheading { margin-top:19px; }
+.popup td { white-space:normal; overflow-wrap:anywhere; }

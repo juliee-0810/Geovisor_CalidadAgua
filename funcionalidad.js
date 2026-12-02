@@ -13,7 +13,11 @@ async function iniciarGeovisor() {
     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
     const data = await respuesta.json();
     if (data.type !== 'FeatureCollection' || !data.features.length) throw new Error('GeoJSON vacío o inválido');
-    configurarMapa(data);
+    const respuesta2 = await fetch('./datos/puntos_p2.geojson');
+    if (!respuesta2.ok) throw new Error('P2: HTTP ' + respuesta2.status);
+    const data2 = await respuesta2.json();
+    if (data2.type !== 'FeatureCollection' || !data2.features.length) throw new Error('GeoJSON P2 vacío o inválido');
+    configurarMapa(data, data2);
   } catch (error) {
     status.textContent = 'No se pudo cargar el geovisor: ' + error.message;
     console.error(error);
@@ -21,7 +25,7 @@ async function iniciarGeovisor() {
 }
 
 // 2. Inicialización del mapa y mapas base.
-function configurarMapa(data) {
+function configurarMapa(data, data2) {
 const map=L.map('map',{preferCanvas:false});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'strict-origin-when-cross-origin'});
 const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics and the GIS User Community',referrerPolicy:'strict-origin-when-cross-origin'});
@@ -30,7 +34,7 @@ const $=id=>document.getElementById(id);
 const base=$('base'),status=$('status'),season=$('season'),visible=$('visible'),variable=$('variable');
 const points=L.layerGroup().addTo(map);
 const fields=[['pH','pH'],['Cd_ugL','Cd (µg/L)'],['Zn_ugL','Zn (µg/L)'],['Pb_ugL','Pb (µg/L)'],['Mn_ugL','Mn (µg/L)'],['Cu_ugL','Cu (µg/L)'],['NH4_mgL','NH₄ (mg/L)'],['Nivel_OChl','Nivel_OChl'],['Nivel_OPh','Nivel_OPh'],['Nivel_PAHs','Nivel_PAHs'],['X','X (UTM)'],['Y','Y (UTM)']];
-const bounds=L.geoJSON(data).getBounds();
+const bounds=L.geoJSON(data).getBounds().extend(L.geoJSON(data2).getBounds());
 const esc=v=>String(v??'Sin dato').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>new Intl.NumberFormat('es-MX',{maximumFractionDigits:6,useGrouping:false}).format(n);
 const numeric=v=>typeof v==='number'&&Number.isFinite(v);
@@ -61,6 +65,37 @@ function draw(){
  }
  $('sites').textContent=groups.size;$('records').textContent=rows.length;
 }
+// 5b. Segunda capa: categorías originales, controles independientes y símbolos romboidales.
+const points2=L.layerGroup().addTo(map);
+const visible2=$('visible2'), variable2=$('variable2'), zone2=$('zone2');
+const zones=[...new Set(data2.features.map(f=>f.properties.Zona))].sort();
+for(const zone of zones){const option=document.createElement('option');option.value=zone;option.textContent=zone;zone2.append(option);}
+const p2Themes={
+ Prioridad:[['Alta','#b45309'],['Media','#0f766e']],
+ Riesgo_Salud:[['SI (Pb, Al, NO3)','#9d174d'],['No','#0f766e']],
+ Zona:zones.map((z,i)=>[z,['#6d28d9','#0284c7','#b45309','#0f766e'][i]])
+};
+const p2Fields=[['Clave','Clave'],['Nombre','Nombre'],['Zona','Zona'],['Riesgo_Salud','Riesgo de salud registrado'],['Prioridad','Prioridad'],['X','X (UTM)'],['Y','Y (UTM)']];
+function draw2(){
+ points2.clearLayers();
+ const key=variable2.value, rows=data2.features.filter(f=>zone2.value==='all'||f.properties.Zona===zone2.value);
+ const theme=key==='sites'?[['Sitio P2','#7c3aed']]:p2Themes[key];
+ const unknown=key!=='sites'&&rows.some(f=>!theme.some(([v])=>v===f.properties[key]));
+ const legend=unknown?[...theme,['Sin dato / otra categoría','#9ca3af']]:theme;
+ $('themelegend2').innerHTML=legend.map(([label,color])=>'<div class="legend"><span class="diamond" style="background:'+color+'"></span>'+esc(label)+'</div>').join('');
+ for(const f of rows){
+  const p=f.properties,[lon,lat]=f.geometry.coordinates;
+  const color=key==='sites'?theme[0][1]:(theme.find(([v])=>v===p[key])||[null,'#9ca3af'])[1];
+  const icon=L.divIcon({className:'p2-marker',html:'<span class="diamond" style="background:'+color+'"></span>',iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-13]});
+  const table='<div class="popup"><h3>'+esc(p.Nombre)+'</h3><p>Capa 2 · '+esc(p.Clave)+'</p><table><tbody>'+p2Fields.map(([k,label])=>'<tr'+(k===key?' class="selected"':'')+'><td>'+esc(label)+'</td><td>'+esc(p[k])+'</td></tr>').join('')+'</tbody></table><p>Latitud: '+lat.toFixed(6)+' · Longitud: '+lon.toFixed(6)+'</p><p>Prioridad y riesgo: atributos originales de P2.</p></div>';
+  L.marker([lat,lon],{icon,title:String(p.Clave??''),alt:String(p.Nombre??'Sitio P2')}).bindTooltip(esc(p.Clave)+' · '+esc(p.Nombre)).bindPopup(table,{maxWidth:360}).addTo(points2);
+ }
+ $('sites2').textContent=rows.length;
+}
+variable2.addEventListener('change',draw2);
+zone2.addEventListener('change',draw2);
+visible2.addEventListener('change',()=>visible2.checked?points2.addTo(map):map.removeLayer(points2));
+
 // 6. Selector de mapas base y aviso de errores de teselas.
 let tileFailed=false;
 function setBase(){for(const layer of [osm,esri])if(map.hasLayer(layer))map.removeLayer(layer);tileFailed=false;status.textContent='';if(base.value==='none'){status.textContent='Los datos de muestreo no dependen del mapa base.';return;}(base.value==='osm'?osm:esri).addTo(map);status.textContent='Cargando mapa base…';}
@@ -73,6 +108,7 @@ visible.addEventListener('change', () => visible.checked ? points.addTo(map) : m
 $('fit').addEventListener('click', fit);
 L.control.scale({imperial:false}).addTo(map);
 draw();
+draw2();
 fit();
 setBase();
 window.addEventListener('resize', () => map.invalidateSize());

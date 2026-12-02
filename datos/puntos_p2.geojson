@@ -1,0 +1,234 @@
+{
+  "type": "FeatureCollection",
+  "name": "CapaPuntos_TablaP2",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JRS4",
+        "Nombre": "Canal de riego Ex-hacienda",
+        "Zona": "1. Río Santiago",
+        "X": 691465.5,
+        "Y": 2263317.05,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Media"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.16449995673105,
+          20.45872220522047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JRS6",
+        "Nombre": "Puente Grande-Tonalá",
+        "Zona": "1. Río Santiago",
+        "X": 693061.12,
+        "Y": 2275650.65,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Media"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.14787002237891,
+          20.569949997581084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAP7",
+        "Nombre": "Los filtros El Salto",
+        "Zona": "2. Agua de Pozo",
+        "X": 689711.45,
+        "Y": 2270386.8,
+        "Riesgo_Salud": "SI (Pb, Al, NO3)",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.18055553727352,
+          20.52275003896027
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAP8",
+        "Nombre": "Pozo principal Juanacatlán",
+        "Zona": "2. Agua de Pozo",
+        "X": 690945.28,
+        "Y": 2268619.78,
+        "Riesgo_Salud": "SI (Pb, Al, NO3)",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.16891670373491,
+          20.506666660278995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAP9",
+        "Nombre": "Pozo principal La Azucena",
+        "Zona": "2. Agua de Pozo",
+        "X": 687567.22,
+        "Y": 2268028.68,
+        "Riesgo_Salud": "SI (Pb, Al, NO3)",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.20136106599007,
+          20.501666692454343
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAEA10",
+        "Nombre": "Nacimiento arroyo El Ahogado",
+        "Zona": "3. Arroyo El Ahogado",
+        "X": 673917.46,
+        "Y": 2276119.91,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.33141664658028,
+          20.5760555836684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAEA11",
+        "Nombre": "Puente Aero-puerto",
+        "Zona": "3. Arroyo El Ahogado",
+        "X": 677633.6,
+        "Y": 2271935.76,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.29619447968822,
+          20.53791662629831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAEA15",
+        "Nombre": "Puente Parques del Castillo",
+        "Zona": "3. Arroyo El Ahogado",
+        "X": 683528.64,
+        "Y": 2267941.68,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.24008332041967,
+          20.501277771369125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JAEA16",
+        "Nombre": "Quimi-Kao",
+        "Zona": "3. Arroyo El Ahogado",
+        "X": 684828.19,
+        "Y": 2267549.74,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.22766668649967,
+          20.49761108174015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JPTEAT12",
+        "Nombre": "Efluente PTAR",
+        "Zona": "4. Presa El Ahogado",
+        "X": 682070.64,
+        "Y": 2269067.06,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.25394445946341,
+          20.51158329350466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JPTAC13",
+        "Nombre": "Agua cruda PTAR",
+        "Zona": "4. Presa El Ahogado",
+        "X": 682114.69,
+        "Y": 2269012.18,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.25352778895142,
+          20.511083370271457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Clave": "JPTAM14",
+        "Nombre": "Puente después de PTAR",
+        "Zona": "4. Presa El Ahogado",
+        "X": 682354.01,
+        "Y": 2268851.73,
+        "Riesgo_Salud": "No",
+        "Prioridad": "Alta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.25124997793819,
+          20.50961108824412
+        ]
+      }
+    }
+  ]
+}
