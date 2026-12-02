@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <title>
+   Geovisor de puntos de muestreo
+  </title>
+  <!--
+Copyright (c) 2010-2023, Vladimir Agafonkin
+Copyright (c) 2010-2011, CloudMade
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-->
+  <link href="leaflet/leaflet.css" rel="stylesheet"/>
+  <link href="estilos.css" rel="stylesheet"/>
+  <script defer="" src="leaflet/leaflet.js">
+  </script>
+  <script defer="" src="funcionalidad.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <h1>
+    Geovisor de puntos de muestreo
+   </h1>
+   <p>
+    Consulta espacial de registros fisicoquímicos
+   </p>
+  </header>
+  <main class="layout">
+   <aside>
+    <h2>
+     EXPLORAR DATOS
+    </h2>
+    <div class="stat">
+     <div>
+      <strong id="sites">
+       —
+      </strong>
+      <span>
+       Ubicaciones
+      </span>
+     </div>
+     <div>
+      <strong id="records">
+       —
+      </strong>
+      <span>
+       Registros
+      </span>
+     </div>
+    </div>
+    <label class="toggle">
+     <input checked="" id="visible" type="checkbox"/>
+     Puntos de muestreo
+    </label>
+    <p>
+     Selecciona un punto para consultar sus atributos por temporada.
+    </p>
+    <hr/>
+    <label for="variable">
+     Variable a representar
+    </label>
+    <select id="variable">
+     <option value="sites">
+      Ubicación de sitios
+     </option>
+     <option value="pH">
+      pH
+     </option>
+     <option value="Cd_ugL">
+      Cadmio (µg/L)
+     </option>
+     <option value="Zn_ugL">
+      Zinc (µg/L)
+     </option>
+     <option value="Pb_ugL">
+      Plomo (µg/L)
+     </option>
+     <option value="Mn_ugL">
+      Manganeso (µg/L)
+     </option>
+     <option value="Cu_ugL">
+      Cobre (µg/L)
+     </option>
+     <option value="NH4_mgL">
+      Amonio (mg/L)
+     </option>
+     <option value="Nivel_OChl">
+      Nivel_OChl
+     </option>
+     <option value="Nivel_OPh">
+      Nivel_OPh
+     </option>
+     <option value="Nivel_PAHs">
+      Nivel_PAHs
+     </option>
+    </select>
+    <label for="season">
+     Temporada
+    </label>
+    <select id="season">
+     <option value="all">
+      Todas
+     </option>
+     <option value="Dry">
+      Seca (Dry)
+     </option>
+     <option value="Rainy">
+      Lluviosa (Rainy)
+     </option>
+    </select>
+    <p class="status" id="seasonhelp">
+    </p>
+    <hr/>
+    <h2>
+     LEYENDA TEMÁTICA
+    </h2>
+    <div aria-live="polite" id="themelegend">
+    </div>
+    <p class="status" id="method">
+    </p>
+    <hr/>
+    <label for="base">
+     Mapa base
+    </label>
+    <select id="base">
+     <option value="osm">
+      OpenStreetMap
+     </option>
+     <option value="esri">
+      Imagen satelital (Esri)
+     </option>
+     <option value="none">
+      Sin mapa base
+     </option>
+    </select>
+    <button id="fit">
+     Centrar zona de estudio
+    </button>
+    <p aria-live="polite" class="status" id="status" role="status">
+     Cargando datos…
+    </p>
+    <hr/>
+    <h2>
+     INFORMACIÓN DE LA CAPA
+    </h2>
+    <p>
+     Fuente: CapaPuntos_TablaP1, proporcionada para este trabajo. SRC original: WGS 84 / UTM 13N (EPSG:32613). Visualización: WGS 84 (EPSG:4326). Los niveles se muestran tal como aparecen en la tabla original, sin inferir categorías de riesgo.
+    </p>
+   </aside>
+   <section aria-label="Mapa interactivo" id="mapwrap">
+    <div id="map">
+    </div>
+    <div id="north">
+     N
+     <svg viewBox="0 0 22 30">
+      <path d="M11 1 21 28 11 21 1 28Z" fill="#2c3e50">
+      </path>
+      <path d="M11 1V21L1 28Z" fill="#9daeb8">
+      </path>
+     </svg>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
